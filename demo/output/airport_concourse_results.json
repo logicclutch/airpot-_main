@@ -1,0 +1,12 @@
+{
+  "clip": "airport_concourse",
+  "video_seconds": 10.6,
+  "zone": "Shop front",
+  "dwell_seconds_per_person": [
+    9.8,
+    2.8,
+    0.2
+  ],
+  "walking_away": 9,
+  "walking_closer": 0
+}

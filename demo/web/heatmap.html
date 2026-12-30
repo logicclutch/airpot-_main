@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heatmap | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="heatmap">
+  <header></header>
+  <main>
+    <section class="feature">
+      <figure>
+        <div class="stage">
+          <video id="backdrop" muted loop playsinline autoplay preload="auto" hidden></video>
+          <img id="picture" alt="Camera view with the busiest areas in red">
+          <canvas id="overlay"></canvas>
+        </div>
+        <figcaption>
+          <label>Camera <select id="picker"></select></label>
+          <span id="note"></span>
+          <button type="button" id="quick-draw"></button>
+        </figcaption>
+      </figure>
+
+      <aside id="results">
+        <h1>Where passengers spend their time</h1>
+        <div class="scale"></div>
+        <p class="scale-words"><span>Quieter</span><span>Busier</span></p>
+        <p>Red areas had the most people for the longest time. Areas with no colour had few or none.</p>
+        <ul class="zone-list" id="zones"></ul>
+        <p id="area-note" class="note"></p>
+        <p class="use">Shows which areas and outlets draw passengers.</p>
+        <button class="open-settings">Settings</button>
+      </aside>
+
+      <form id="settings" hidden>
+        <h1>Settings</h1>
+        <div class="zone-bar">
+          <label>Zone <select id="zone-picker"></select></label>
+          <button type="button" id="add-zone">Add zone</button>
+          <button type="button" id="remove-zone">Remove</button>
+        </div>
+        <label>Zone name <input name="name" data-zone required maxlength="60"></label>
+        <div id="shape-tools">
+          <p id="shape-help" class="note"></p>
+          <div class="buttons">
+            <button type="button" id="draw-new"></button>
+            <button type="button" id="remove-point">Remove point</button>
+          </div>
+        </div>
+        <label class="tick"><input name="leave_out" data-zone type="checkbox"> Leave this zone out of the picture (for a screen, poster or mirror)</label>
+        <h2>For every zone</h2>
+        <label>Size of each spot <input name="spread" type="range" min="5" max="80"></label>
+        <label>Strength of the colours <input name="strength" type="range" min="20" max="90"></label>
+        <label>Measure each person from
+          <select name="person_point">
+            <option value="feet">Feet (best when you can see the floor)</option>
+            <option value="middle">Middle of the body (when feet are hidden)</option>
+          </select>
+        </label>
+        <p id="settings-error" class="error" role="alert"></p>
+        <div class="buttons">
+          <button class="main-button">Save</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="feature.js"></script>
+  <script src="heatmap.js"></script>
+</body>
+</html>

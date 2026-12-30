@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Queue alert | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="queue">
+  <header></header>
+  <main>
+    <section class="feature">
+      <figure>
+        <div class="stage">
+          <video id="video" muted loop playsinline autoplay preload="auto"></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <figcaption>
+          <label>Camera <select id="picker"></select></label>
+          <span id="note"></span>
+          <button type="button" id="quick-draw"></button>
+          <button id="pause">Pause</button>
+        </figcaption>
+      </figure>
+
+      <aside id="results">
+        <h1>Know when a queue gets too long</h1>
+        <ul class="zone-list" id="zones"></ul>
+        <p class="note jump-help">Click a chart to jump to that moment.</p>
+        <p class="use">Planned for busy food and beverage outlets, to protect sales at peak times.</p>
+        <button class="open-settings">Settings</button>
+      </aside>
+
+      <form id="settings" hidden>
+        <h1>Settings</h1>
+        <div class="zone-bar">
+          <label>Zone <select id="zone-picker"></select></label>
+          <button type="button" id="add-zone">Add zone</button>
+          <button type="button" id="remove-zone">Remove</button>
+        </div>
+        <label>Zone name <input name="name" data-zone required maxlength="60"></label>
+        <div id="shape-tools">
+          <p id="shape-help" class="note"></p>
+          <div class="buttons">
+            <button type="button" id="draw-new"></button>
+            <button type="button" id="remove-point">Remove point</button>
+          </div>
+        </div>
+        <label>Alert when this queue has at least (people) <input name="people" data-zone type="number" min="1" required></label>
+        <label>For this long (seconds) <input name="seconds" data-zone type="number" min="0" step="0.5" required></label>
+        <h2>For every queue</h2>
+        <label>Measure each person from
+          <select name="person_point">
+            <option value="feet">Feet (best when you can see the floor)</option>
+            <option value="middle">Middle of the body (when feet are hidden)</option>
+          </select>
+        </label>
+        <p id="settings-error" class="error" role="alert"></p>
+        <div class="buttons">
+          <button class="main-button">Save</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="feature.js"></script>
+  <script src="queue.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "airport_concourse": {
+    "person_point": "feet",
+    "show_dwell": true,
+    "zone": {
+      "name": "Shop front",
+      "corners": [[1460, 720], [1910, 720], [1910, 900], [1460, 900]]
+    },
+    "line": {"y": 740, "x_start": 540, "x_end": 1440},
+    "ignore": [[0, 0], [200, 0], [200, 330], [0, 330]]
+  },
+  "airport_security_queue": {
+    "person_point": "middle",
+    "show_dwell": false,
+    "zone": {
+      "name": "Security queue",
+      "corners": [[100, 180], [1090, 180], [1090, 680], [100, 680]]
+    },
+    "queue_alert": {"people": 8, "seconds": 3}
+  }
+}

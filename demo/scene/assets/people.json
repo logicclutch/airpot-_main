@@ -1,0 +1,88 @@
+{
+ "Female_Adult_14": [
+  "f017_body_color",
+  "f017_head_color",
+  "f017_opacity_color"
+ ],
+ "Female_Adult_01": [
+  "f001_body_color",
+  "f001_head_color",
+  "f001_opacity_color"
+ ],
+ "Female_Adult_11": [
+  "f011_body_color",
+  "f011_head_color",
+  "f011_opacity_color"
+ ],
+ "Female_Adult_03": [
+  "f003_body_color",
+  "f003_head_color",
+  "f003_opacity_color"
+ ],
+ "Female_Adult_08": [
+  "f008_body_color",
+  "f008_head_color",
+  "f008_opacity_color"
+ ],
+ "Male_Adult_01": [
+  "m002_body_color",
+  "m002_head_color",
+  "m002_opacity_color"
+ ],
+ "Male_Adult_12": [
+  "m007_body_color",
+  "m007_head_color"
+ ],
+ "Male_Adult_04": [
+  "m006_body_color",
+  "m006_head_color",
+  "m006_opacity_color"
+ ],
+ "Male_Adult_05": [
+  "m009_body_color",
+  "m009_head_color",
+  "m009_opacity_color"
+ ],
+ "Female_Adult_05": [
+  "f005_body_color",
+  "f005_head_color",
+  "f005_opacity_color"
+ ],
+ "Male_Adult_15": [
+  "m204_body_color",
+  "m204_head_color"
+ ],
+ "Male_Adult_08": [
+  "m014_body_color",
+  "m014_head_color",
+  "m014_opacity_color"
+ ],
+ "Chef_Female_01": [
+  "f110_body_color"
+ ],
+ "Business_Female_01": [
+  "f014_body_color",
+  "f014_head_color",
+  "f014_opacity_color"
+ ],
+ "Business_Male_01": [
+  "m005_body_color",
+  "m005_head_color",
+  "m005_opacity_color"
+ ],
+ "Business_Male_05": [
+  "m016_body_color",
+  "m016_head_color"
+ ],
+ "Business_Male_03": [
+  "m020_body_color",
+  "m020_head_color",
+  "m020_opacity_color"
+ ],
+ "Business_Female_02": [
+  "f015_body_color",
+  "f015_glasses_opacity_color",
+  "f015_head_color",
+  "f015_opacity_color"
+ ]
+}

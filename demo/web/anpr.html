@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number plates | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="anpr">
+  <header></header>
+  <main>
+    <section class="feature">
+      <figure>
+        <div class="stage">
+          <video id="video" muted loop playsinline autoplay preload="auto"></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <figcaption>
+          <label>Camera <select id="picker"></select></label>
+          <span id="note"></span>
+          <button type="button" id="quick-draw"></button>
+          <button id="pause">Pause</button>
+        </figcaption>
+      </figure>
+
+      <aside id="results">
+        <h1>Read the number plate of every vehicle</h1>
+        <ul class="zone-list" id="zones"></ul>
+        <p class="note jump-help">Click a plate to see that vehicle in the video.</p>
+        <p class="use">Planned for drop-off lanes and car parks: see who came, how long they stayed, and vehicles to watch.</p>
+        <button class="open-settings">Settings</button>
+      </aside>
+
+      <form id="settings" hidden>
+        <h1>Settings</h1>
+        <div class="zone-bar">
+          <label>Zone <select id="zone-picker"></select></label>
+          <button type="button" id="add-zone">Add zone</button>
+          <button type="button" id="remove-zone">Remove</button>
+        </div>
+        <label>Zone name <input name="name" data-zone required maxlength="60"></label>
+        <div id="shape-tools">
+          <p id="shape-help" class="note"></p>
+          <div class="buttons">
+            <button type="button" id="draw-new"></button>
+            <button type="button" id="remove-point">Remove point</button>
+          </div>
+        </div>
+        <h2>For every zone</h2>
+        <label>Alert when a vehicle stays longer than (minutes) <input name="longest_minutes" type="number" min="0.1" step="0.1" required></label>
+        <label>Watchlist: plates to alert on, one per line
+          <textarea name="watchlist" rows="4" maxlength="2000" placeholder="KA01MV6663"></textarea>
+        </label>
+        <p id="settings-error" class="error" role="alert"></p>
+        <div class="buttons">
+          <button class="main-button">Save</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="feature.js"></script>
+  <script src="anpr.js"></script>
+</body>
+</html>

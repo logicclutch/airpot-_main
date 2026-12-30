@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dashboard">
+  <header></header>
+  <main class="dashboard-page">
+    <section class="hero">
+      <div class="welcome">
+        <h1><span id="greeting">Welcome back,</span> <strong id="hello"></strong></h1>
+        <p class="note" id="updated"></p>
+        <div class="sides" id="sides" role="group" aria-label="Show the cameras of one zone"></div>
+      </div>
+      <dl class="tiles" id="tiles"></dl>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="dashboard-grid">
+      <article id="chart-trend"></article>
+      <section id="attention" class="attention" aria-live="polite"></section>
+      <article id="chart-now"></article>
+      <article id="chart-footfall"></article>
+      <article id="chart-stay"></article>
+    </div>
+
+    <div id="cameras"></div>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="charts.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

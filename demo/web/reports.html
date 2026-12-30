@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="reports">
+  <header></header>
+  <main class="reports-page">
+    <form id="choose">
+      <h1>Reports</h1>
+      <label>Camera <select name="camera" required></select></label>
+      <label>Analytic <select name="feature" required></select></label>
+      <label>Zone <select name="zone"></select></label>
+      <label>Date <input name="day" type="date" required></label>
+      <p class="note" id="day-help"></p>
+      <p id="error" class="error" role="alert"></p>
+      <button class="main-button">Show report</button>
+
+      <fieldset class="shape-picker">
+        <legend>Chart type</legend>
+        <p class="note">Draws every graph that can take the shape.</p>
+        <div id="shapes"></div>  <!-- reports.js puts a tile here for every shape -->
+      </fieldset>
+    </form>
+
+    <section id="report" hidden>
+      <h1 id="report-title"></h1>
+      <p class="note" id="report-for"></p>
+      <div class="buttons">
+        <a class="link-button main-button" id="pdf" download>Download PDF</a>
+        <a class="link-button" id="csv" download>Download CSV</a>
+      </div>
+      <!-- reports.js fills this with the numbers, graphs, tables and pictures -->
+      <div id="report-body"></div>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="charts.js"></script>
+  <script src="reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="logo.png" alt="Logic Clutch">
+    <p class="product">Vision AI</p>
+    <p class="subject">Passenger analytics for airports</p>
+  </header>
+
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" id="tab-footfall" aria-controls="footfall" aria-selected="true"><b>1</b>Footfall and dwell time</button>
+    <button role="tab" id="tab-heatmap" aria-controls="heatmap" aria-selected="false"><b>2</b>Heatmap</button>
+    <button role="tab" id="tab-queue" aria-controls="queue" aria-selected="false"><b>3</b>Queue alert</button>
+  </nav>
+
+  <main>
+    <section id="footfall" role="tabpanel" aria-labelledby="tab-footfall">
+      <figure>
+        <video id="concourse-video" src="airport_concourse_demo.mp4" muted loop playsinline></video>
+        <figcaption>
+          <span class="key line">Counting line</span>
+          <span class="key zone">Shop front</span>
+          <button class="pause">Pause</button>
+        </figcaption>
+      </figure>
+      <aside>
+        <h1>Who walks past, and who stops</h1>
+        <div class="numbers">
+          <p><strong id="away">0</strong>walking away</p>
+          <p><strong id="closer">0</strong>walking closer</p>
+        </div>
+        <svg id="crossings" viewBox="0 0 360 44" role="img" aria-label="When each person crossed the line"></svg>
+        <p class="note">Each mark is one crossing of the line.</p>
+
+        <h2>Time at the shop front</h2>
+        <ol id="dwell"></ol>
+        <p class="use">Supports advertising rates and concession planning.</p>
+      </aside>
+    </section>
+
+    <section id="heatmap" role="tabpanel" aria-labelledby="tab-heatmap" hidden>
+      <figure>
+        <img src="airport_concourse_heatmap.jpg" alt="Airport concourse with the busiest floor areas in red">
+        <figcaption>Same concourse, whole clip added together</figcaption>
+      </figure>
+      <aside>
+        <h1>Where passengers spend their time</h1>
+        <div class="scale"></div>
+        <p class="scale-words"><span>Quieter</span><span>Busier</span></p>
+        <p>Red areas had the most people for the longest time. Areas with no colour had few or none. The upper floor is left out.</p>
+        <p class="use">Shows which areas and outlets draw passengers.</p>
+      </aside>
+    </section>
+
+    <section id="queue" role="tabpanel" aria-labelledby="tab-queue" hidden>
+      <figure>
+        <video id="queue-video" src="airport_security_queue_demo.mp4" muted loop playsinline></video>
+        <figcaption>
+          <span class="key zone">Queue area</span>
+          <button class="pause">Pause</button>
+        </figcaption>
+      </figure>
+      <aside>
+        <h1>Know when a queue gets too long</h1>
+        <div id="status">
+          <strong id="people">0</strong>
+          <p>people in the queue<b id="status-text">Normal</b></p>
+        </div>
+        <svg id="chart" viewBox="0 0 360 170" role="img" aria-label="People in the queue over time"></svg>
+        <p class="note">Click the chart to jump to that moment.</p>
+        <dl>
+          <dt>Alert rule</dt><dd id="rule"></dd>
+          <dt>Longest queue</dt><dd id="longest"></dd>
+          <dt>Time on alert</dt><dd id="alert-time"></dd>
+        </dl>
+        <p class="use">Planned for busy food and beverage outlets, to protect sales at peak times.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <p>Stock footage, shown as a demonstration. Counts are approximate.</p>
+    <p>People get a temporary number. No face recognition.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

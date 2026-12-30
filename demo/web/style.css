@@ -1,0 +1,459 @@
+@font-face { font-family: Plex; font-weight: 400; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2); }
+@font-face { font-family: Plex; font-weight: 600; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2); }
+/* Space Grotesk is one file that holds every weight from 300 to 700. */
+@font-face { font-family: Grotesk; font-weight: 300 700; src: url(fonts/space-grotesk-latin-wght-normal.woff2); }
+
+:root {
+  --ink: #0f2239;         /* text, and the dark side bar */
+  --grey: #5a6b80;        /* quieter text */
+  --rule: #dce5ee;        /* thin lines */
+  --floor: #edf2f8;       /* the page behind the cards */
+  --blue: #1b64be;        /* buttons, links and the chosen page */
+  --sky: #e2eefb;         /* a light wash of the blue */
+  --good: #0b7d62;
+  --good-wash: #dcf5ec;
+  --alert: #8a4b00;       /* alerts are amber, never red */
+  --alert-wash: #ffefcc;
+  --amber: #f2a600;
+  /* Cards look lifted off the page: a bright top edge and two soft shadows. */
+  --lifted: inset 0 1px 0 white, 0 1px 2px rgb(15 34 57 / 0.06), 0 12px 28px rgb(15 34 57 / 0.08);
+  --around-video: 190px;  /* height of everything above and below the video */
+  /* Plex is the quiet font for reading. Grotesk has more character, for titles and big numbers. */
+  --title-font: Grotesk, Plex, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: auto 1fr auto;
+  min-height: 100vh; background: var(--floor); color: var(--ink);
+  font: 15px/1.45 Plex, "Helvetica Neue", sans-serif;
+}
+a { color: var(--blue); }
+h1, h2, h3, legend, .where, .product b, .nav-title,
+.numbers strong, .status strong, .summary dd, .tile dd, .zone-rows b, .plates strong {
+  font-family: var(--title-font);
+}
+h1, h2, h3, .where { letter-spacing: -0.01em; }
+.icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Side bar ---------- */
+header {
+  grid-row: 1 / -1; position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px;
+  height: calc(100vh - 24px); margin: 12px 0 12px 12px; padding: 14px 12px; overflow-y: auto;
+  border-radius: 24px; background: linear-gradient(170deg, #17355c, #0b1d36); color: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 40px rgb(15 34 57 / 0.28);
+}
+/* logo-light.png is the same logo with its name in white, made for this dark background. */
+.brand { display: block; padding: 8px 10px 4px; }
+.logo { display: block; height: 30px; }
+.product { margin: 0 10px 6px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.14); color: #a9c1df; font-size: 13px; }
+.product b { display: block; color: white; font-size: 20px; line-height: 1.3; font-weight: 600; }
+
+nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-title { margin: 12px 12px 2px; color: #8fa6c4; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+nav a { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 14px; color: #d5e1f0; font-weight: 600; text-decoration: none; }
+nav a:hover { background: rgb(255 255 255 / 0.08); color: white; }
+nav a[aria-current] { background: linear-gradient(180deg, #2a74cf, #1757a8); color: white; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 16px rgb(0 0 0 / 0.3); }
+
+/* ---------- Top strip and page ---------- */
+.topbar, main, footer { grid-column: 2; }
+.topbar { display: flex; align-items: center; gap: 16px; margin: 12px 20px 0; padding: 8px 10px 8px 20px; border-radius: 20px; background: white; box-shadow: var(--lifted); }
+.where { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.subject { color: var(--grey); font-size: 13px; }
+#today { margin-left: auto; color: var(--grey); font-size: 14px; }
+.person { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 1.25; }
+.person b, .person small { display: block; }
+.person small { color: var(--grey); }
+.initials { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sky); color: var(--blue); font-weight: 600; box-shadow: inset 0 1px 0 white, 0 2px 4px rgb(15 34 57 / 0.14); }
+#sign-out { display: inline-flex; align-items: center; gap: 8px; }
+#full-screen { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: var(--blue); }
+/* The copy of the dashboard that goes full screen. It covers the page it was opened from. */
+#big-screen { position: fixed; inset: 0; z-index: 10; width: 100%; height: 100%; border: 0; background: var(--floor); }
+
+main { padding: 16px 20px; }
+footer { display: flex; justify-content: space-between; gap: 8px 32px; padding: 0 28px 14px; color: var(--grey); font-size: 13px; }
+h1 { margin-bottom: 18px; font-size: 24px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 600; }
+.note { color: var(--grey); font-size: 14px; }
+.error { color: var(--alert); font-weight: 600; }
+.empty { padding: 48px; font-size: 18px; }
+:focus-visible { outline: 3px solid #4c9dff; outline-offset: 1px; }
+
+/* Everything that sits on the page as a white card */
+.feature > aside, .feature > form, .videos-page > *, .reports-page > *, .chart, .camera-card, .attention, .empty {
+  border-radius: 20px; background: white; box-shadow: var(--lifted);
+}
+
+/* ---------- Buttons and forms ---------- */
+button, input, select, textarea { font: inherit; color: inherit; }
+button, .link-button {
+  padding: 7px 16px; border: 1px solid #c3d0de; border-radius: 12px; background: linear-gradient(180deg, white, #f1f5fa);
+  box-shadow: 0 1px 2px rgb(15 34 57 / 0.1); cursor: pointer; font-weight: 600;
+}
+button:hover, .link-button:hover { border-color: #9db1c8; }
+button:active { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: 0.45; cursor: default; }
+.main-button, .link-button.main-button {
+  border-color: #1757a8; background: linear-gradient(180deg, #2a74cf, #1757a8); color: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 14px rgb(27 100 190 / 0.3);
+}
+.main-button:hover { background: linear-gradient(180deg, #2468bd, #134a8e); }
+
+form { display: flex; flex-direction: column; gap: 14px; }
+form h1 { margin: 0; }
+form label { display: block; font-weight: 600; }
+form label input:not([type="checkbox"]), form label select, form label textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 12px; border: 1px solid #c3d0de; border-radius: 12px;
+  background: white; font-weight: 400; box-shadow: inset 0 1px 2px rgb(15 34 57 / 0.07);
+}
+form label input[type="range"] { padding: 0; border: 0; box-shadow: none; accent-color: var(--blue); }
+form label textarea { resize: vertical; text-transform: uppercase; }
+fieldset { padding: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
+.tick { display: inline-flex; align-items: center; gap: 8px; margin: 4px 18px 0 0; font-weight: 400 !important; }
+.tick input { width: 17px; height: 17px; accent-color: var(--blue); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.buttons { display: flex; gap: 10px; }
+
+/* ---------- Feature pages: video on the left, numbers on the right ---------- */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; max-width: 1640px; min-height: 100%; margin: 0 auto; }
+.feature form, aside { padding: 24px; }
+aside { display: flex; flex-direction: column; }
+
+figure { align-self: start; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-radius: 20px; background: #0b1d36; box-shadow: var(--lifted); }
+.stage { position: relative; width: min(100%, calc((100vh - var(--around-video)) * var(--shape, 1.78))); aspect-ratio: var(--shape, 1.78); margin: 0 auto; }
+.stage > * { position: absolute; width: 100%; height: 100%; }
+#overlay { pointer-events: none; }
+#shape-tools .buttons { margin-top: 8px; }
+#overlay.editing { pointer-events: auto; cursor: grab; touch-action: none; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 16px; color: #c9d6e6; font-size: 14px; }
+figcaption select { margin-left: 8px; padding: 4px 8px; border: 1px solid #5b7190; border-radius: 10px; background: #0b1d36; color: white; }
+#note { flex: 1 1 140px; min-width: 0; }
+#quick-draw { padding: 4px 14px; border-color: #4cc3ff; background: #4cc3ff; color: var(--ink); } /* the colour of the shapes it draws */
+#pause { width: 76px; padding: 4px 0; border-color: #5b7190; background: none; color: white; box-shadow: none; }
+#pause:hover { background: #1d3557; }
+
+aside svg { display: block; width: 100%; cursor: pointer; }
+aside svg text { fill: var(--grey); font-size: 12px; }
+aside svg + .note { margin-top: 6px; }
+.use { margin-top: auto; padding-top: 18px; font-weight: 600; }
+.open-settings { align-self: flex-start; margin-top: 14px; }
+
+.numbers { display: flex; gap: 36px; margin-bottom: 14px; }
+.numbers strong, .status strong { display: block; font-size: 64px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0; }
+dt { color: var(--grey); }
+dd { text-align: right; font-weight: 600; }
+
+/* Same colours as the heatmap picture */
+.scale { height: 18px; border-radius: 9px; background: linear-gradient(to right, #0000c8, #00b4ff, #7dff7a, #ffd200, #ff3c00, #960000); }
+.scale-words { display: flex; justify-content: space-between; margin: 6px 0 20px; color: var(--grey); font-size: 14px; }
+#area-note { margin-top: 10px; }
+
+.status { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 14px 16px; border-radius: 14px; background: white; }
+.status strong { min-width: 76px; }
+.status b { display: block; font-size: 20px; font-weight: 600; }
+.status.alert { background: var(--alert-wash); color: var(--alert); box-shadow: inset 5px 0 0 var(--amber); }
+
+/* ---------- Zones ---------- */
+.zone-list { display: flex; flex-direction: column; gap: 12px; margin: 0 0 14px; padding: 0; list-style: none; }
+.zone-list > li { padding: 14px 16px; border-radius: 16px; background: var(--floor); box-shadow: inset 0 1px 0 white; }
+.zone-list h2 { margin-bottom: 8px; }
+.zone-list .numbers { margin-bottom: 0; }
+.zone-list .numbers strong { font-size: 44px; }
+.zone-list svg { margin-bottom: 4px; }
+/* The right side is as tall as the window. Its zone list scrolls on its own, so the page never grows. */
+.feature > aside, .feature > form { contain: size; overflow-y: auto; }
+.feature .zone-list { flex-shrink: 1; min-height: 0; overflow-y: auto; }
+#settings > .buttons { position: sticky; bottom: 0; padding: 12px 0; background: white; box-shadow: 0 24px 0 white; } /* Save stays in sight */
+.zone-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 12px; border-radius: 14px; background: var(--floor); }
+.zone-bar label { flex: 1; min-width: 160px; }
+#settings h2 { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--rule); }
+
+/* ---------- Number plates ---------- */
+.plates { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.plates li { display: flex; gap: 10px; align-items: center; padding: 6px; border-radius: 12px; background: white; }
+.plates li.plate { cursor: pointer; }
+.plates li.alert { background: var(--alert-wash); box-shadow: inset 4px 0 0 var(--amber); }
+.plates img { width: 96px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.plates div { display: flex; flex-direction: column; min-width: 0; }
+.plates strong { font-size: 18px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.plates span, .plates small { font-size: 13px; color: var(--grey); }
+.plates em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--alert); }
+
+/* ---------- Cameras page ---------- */
+.videos-page { display: grid; grid-template-columns: minmax(0, 1fr) 440px; align-items: start; gap: 16px; width: 100%; max-width: 1640px; margin: 0 auto; }
+.videos-page > * { padding: 24px; }
+#videos { padding: 0; list-style: none; }
+#videos li { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 18px 0; border-top: 1px solid var(--rule); }
+#videos video, .waiting { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b1d36; }
+.waiting { display: grid; place-items: center; padding: 10px; color: white; text-align: center; }
+.waiting.error { background: var(--alert-wash); color: var(--alert); font-weight: 600; }
+.waiting.live { background: var(--good); font-weight: 600; }
+.links { margin-top: 10px; }
+.links a { display: inline-block; margin-right: 18px; white-space: nowrap; } /* a link moves to the next row whole */
+/* Renaming a camera: the name becomes a box with Save and Cancel beside it */
+.rename { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.rename input { flex: 1 1 160px; width: 0; min-width: 0; padding: 8px 12px; border: 1px solid #c3d0de; border-radius: 12px; background: white; }
+#videos li.renaming > .buttons { display: none; }
+#videos li > div { min-width: 0; }
+
+/* ---------- Reports page: choices on the left, the report on the right ---------- */
+.reports-page { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; gap: 16px; width: 100%; max-width: 1640px; margin: 0 auto; }
+.reports-page > * { padding: 24px; }
+.reports-page h1 { margin-bottom: 4px; }
+.reports-page h2 { margin: 28px 0 10px; }
+#report > .buttons { margin-top: 16px; }
+#report-body > h3, .report-part > h3 { margin: 26px 0 10px; font-size: 17px; font-weight: 600; }
+/* The graphs of a report sit two to a row, each in its own outlined box. */
+.report-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 14px; }
+.reports-page .chart { padding: 16px 18px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: none; }
+
+/* Chart type: nine tiles, three on a row. The chosen one is blue. */
+.shape-picker { margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
+#shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+#shapes button { display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px; border-radius: 14px; font-size: 13px; font-weight: 500; }
+#shapes .icon { width: 22px; height: 22px; color: var(--grey); }
+#shapes button[aria-pressed="true"] { border-color: var(--blue); background: var(--sky); color: var(--blue); font-weight: 600; box-shadow: inset 0 0 0 1px var(--blue); }
+#shapes button[aria-pressed="true"] .icon { color: var(--blue); }
+/* One part of a report over several cameras */
+.report-part { margin-top: 36px; padding-top: 26px; border-top: 2px solid var(--rule); }
+.reports-page .report-part h2 { margin: 0 0 2px; font-size: 20px; }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+.summary div { padding: 12px 16px; border-radius: 14px; background: var(--floor); box-shadow: inset 4px 0 0 var(--blue); }
+.summary dt { color: var(--grey); font-size: 14px; }
+.summary dd { margin: 4px 0 0; text-align: left; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.link-button { display: inline-block; color: var(--ink); text-decoration: none; }
+.table-scroll { overflow-x: auto; }
+.report-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.report-table th { padding: 8px 12px; background: #17355c; color: white; font-weight: 600; text-align: right; }
+.report-table th:first-child { border-radius: 10px 0 0 10px; }
+.report-table th:last-child { border-radius: 0 10px 10px 0; }
+.report-table td { padding: 7px 12px; border-bottom: 1px solid var(--rule); text-align: right; }
+.report-table :is(th, td):first-child { text-align: left; }
+/* The space goes around the dark box, not inside it, so the picture does not touch the table above. */
+.report-figure { margin: 24px 0 0; }
+.report-picture { display: block; width: 100%; }
+.report-notes { margin-top: 18px; }
+
+/* ---------- Charts ---------- */
+.chart { padding: 18px 20px; }
+.chart-top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.chart-top > div { flex: 1 1 170px; min-width: 0; }
+.chart-top h3 { font-size: 17px; font-weight: 600; }
+.chart select { padding: 5px 10px; border: 1px solid #c3d0de; border-radius: 10px; background: white; }
+.chart-gear { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 14px; }
+.chart-kind { margin-top: 4px; padding: 3px 11px; border-radius: 999px; background: var(--floor); color: var(--grey); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chart-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--floor); font-size: 14px; }
+.chart-options label { display: inline-flex; align-items: center; gap: 8px; }
+.chart-options input { width: 16px; height: 16px; accent-color: var(--blue); }
+.chart-options button { margin-left: auto; padding: 4px 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--grey); font-size: 13px; }
+.legend i, .tip i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; }
+.legend b { margin-left: 6px; color: var(--ink); }
+.plot { position: relative; margin-top: 8px; }
+.plot svg { display: block; width: 100%; }
+.plot text { fill: var(--grey); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plot .value { fill: var(--ink); font-weight: 600; }
+.plot .total { fill: var(--ink); font-size: 34px; font-weight: 600; }
+.plot .name { fill: var(--ink); font-size: 13px; }
+.tip { position: absolute; top: 4px; z-index: 1; min-width: 140px; padding: 8px 12px; border-radius: 12px; background: white; box-shadow: 0 1px 2px rgb(15 34 57 / 0.12), 0 10px 24px rgb(15 34 57 / 0.2); font-size: 13px; pointer-events: none; transform: translateX(14px); }
+.tip.on-left { transform: translateX(calc(-100% - 14px)); }
+.tip b { display: block; margin-bottom: 2px; }
+.tip p { display: flex; align-items: center; color: var(--grey); }
+.tip strong { margin-left: auto; padding-left: 14px; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart > .table-scroll { margin-top: 12px; }
+
+/* A doughnut or pie has its legend beside it: every slice with its share */
+.chart:is([data-shape="ring"], [data-shape="pie"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 14px; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) > * { grid-column: 1 / -1; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) > .plot { grid-column: 1; grid-row: 3; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) > .legend { grid-column: 2; grid-row: 3; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0; color: var(--ink); font-size: 14px; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) .legend li { display: flex; align-items: center; padding: 8px 0; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) .legend li + li { border-top: 1px solid var(--rule); }
+.chart:is([data-shape="ring"], [data-shape="pie"]) .legend i { flex: none; margin-right: 10px; border-radius: 50%; }
+.chart:is([data-shape="ring"], [data-shape="pie"]) .legend b { margin-left: auto; padding-left: 10px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Dashboard ---------- */
+.dashboard-page { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1640px; margin: 0 auto; }
+/* A tall banner, so the whole aircraft wing shows. Only a light shade lies over the photo:
+   enough at the top and bottom to keep the white words readable */
+.hero { display: flex; flex-direction: column; min-height: clamp(350px, 48vh, 520px); padding: 24px 28px 20px;
+        border-radius: 24px; color: white; box-shadow: var(--lifted);
+        background: linear-gradient(180deg, rgb(9 27 52 / 0.34), rgb(9 27 52 / 0.04) 55%, rgb(9 27 52 / 0.28)), url(flight.jpg) center 49% / cover #0b1d36; }
+/* The greeting sits in the middle of the sky, above the tiles */
+.welcome { margin: auto; padding: 0 0 30px; text-align: center; text-shadow: 0 1px 3px rgb(9 27 52 / 0.5), 0 2px 16px rgb(9 27 52 / 0.6); }
+.hero h1 { margin: 0; font-size: 46px; line-height: 1.1; }
+.hero h1 span { display: block; margin-bottom: 4px; font-size: 26px; font-weight: 400; }
+.hero h1 strong { display: block; min-height: 1.1em; font-weight: 600; }   /* keeps its row while the name loads */
+.hero .note { margin-top: 10px; color: white; font-size: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0; }
+/* Frosted glass over the photo */
+.tile { padding: 14px 16px; border: 1px solid rgb(255 255 255 / 0.5); border-radius: 18px; background: rgb(255 255 255 / 0.82); color: var(--ink);
+        backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 26px rgb(9 27 52 / 0.3); }
+.tile dt { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.tile dd { margin: 8px 0 0; text-align: left; font-size: 34px; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile p { color: var(--grey); font-size: 13px; }
+.chip { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--sky); color: var(--blue); box-shadow: inset 0 1px 0 white, 0 2px 4px rgb(15 34 57 / 0.14); }
+.tile.good .chip { background: var(--good-wash); color: var(--good); }
+.tile.alert { background: rgb(255 239 204 / 0.94); }
+.tile.alert .chip { background: var(--amber); color: var(--ink); }
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#chart-trend { grid-column: span 2; }
+/* The alerts are as tall as the chart beside them. A long list scrolls inside its card. */
+.attention { contain: size; display: flex; flex-direction: column; padding: 18px 20px; }
+#chart-trend[hidden] + .attention { contain: none; grid-column: 1 / -1; }
+.attention h2 { display: flex; align-items: center; gap: 10px; }
+.attention.clear h2 { color: var(--good); }
+.attention ul { display: flex; flex-direction: column; gap: 8px; min-height: 0; margin: 12px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.attention li { padding: 10px 14px; border-radius: 14px; background: var(--alert-wash); color: var(--alert); box-shadow: inset 4px 0 0 var(--amber); }
+.attention li a { margin-left: 6px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.attention li a::after, .block-top a::after { content: " \2192"; }
+
+#cameras { display: grid; gap: 16px; }
+.camera-card { padding: 18px 20px; border-left: 6px solid transparent; }
+.camera-card.has-alert { border-left-color: var(--amber); }
+.card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.card-top h2 { font-size: 20px; }
+.kind { padding: 2px 10px; border-radius: 999px; background: var(--floor); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.kind.live { background: var(--good-wash); color: var(--good); }
+.blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; margin-top: 14px; }
+.block-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 2px solid var(--sky); }
+.block-top h3 { font-size: 16px; font-weight: 600; }
+.block-top a { font-size: 14px; font-weight: 600; text-decoration: none; }
+.zone-rows { margin: 0; padding: 0; list-style: none; }
+.zone-rows li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.zone-rows span { font-weight: 600; }
+.zone-rows b { font-size: 20px; line-height: 1.2; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.zone-rows small, .zone-rows .bar { grid-column: 1 / -1; }
+.zone-rows small { color: var(--grey); font-size: 13px; }
+.bar { display: block; height: 8px; margin: 2px 0; border-radius: 4px; background: var(--floor); box-shadow: inset 0 1px 2px rgb(15 34 57 / 0.14); }
+.bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(180deg, #5aa3ee, var(--blue)); }
+.zone-rows li.alert { margin-top: 6px; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--alert-wash); color: var(--alert); }
+.zone-rows li.alert small { color: var(--alert); }
+.zone-rows li.alert .bar { background: white; }
+.zone-rows li.alert .bar i { background: var(--amber); }
+
+/* ---------- Sign-in page ---------- */
+/* The whole window is one silver sheet: the form on the left, a dark photo card on the right.
+   This page is black, white and grey, so the three colour names are swapped for greys here. */
+.login-page { display: block; --ink: #14171c; --grey: #5d626b; --blue: #14171c;
+              /* soft streaks of light running down the sheet, over a pale grey */
+              background: linear-gradient(115deg, transparent 3%, rgb(255 255 255 / 0.8) 11%, transparent 20%, transparent 25%,
+                                          rgb(255 255 255 / 0.9) 34%, transparent 45%, transparent 53%, rgb(255 255 255 / 0.55) 59%, transparent 67%),
+                          linear-gradient(180deg, #cdd0d4, #e2e4e7); }
+.login-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.login { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 100vh; padding: 22px; }
+
+.sign-in { align-self: center; justify-self: center; width: min(420px, 100%); padding: 24px 0; }
+/* The logo picture has an empty border, so it is pulled left to line up with the words. */
+.sign-in .logo { height: 60px; margin: 0 0 22px -21px; }
+.sign-in h1 { margin-bottom: 6px; font-size: 36px; font-weight: 700; }
+.lead { color: var(--grey); font-size: 16px; text-wrap: balance; }
+.sign-in form { gap: 16px; margin-top: 28px; }
+/* The boxes are see-through with a thin line around them, so the silver shows through. */
+.sign-in form label input { margin-top: 8px; padding: 13px 16px; border-color: #9a9fa7; border-radius: 10px; background: rgb(255 255 255 / 0.3); box-shadow: none; }
+.sign-in form label input:focus-visible { outline-offset: -1px; }
+.sign-in ::placeholder { color: #8b9098; }
+.sign-in .main-button { padding: 15px; border-color: #0c0e12; border-radius: 10px; background: linear-gradient(180deg, #2c3037, #0c0e12); box-shadow: 0 14px 22px rgb(12 14 18 / 0.3); }
+.sign-in .main-button:hover { background: linear-gradient(180deg, #3b4049, #17191e); }
+.sign-in > .note { margin-top: 28px; text-align: center; }
+/* "or" between two thin lines, then three buttons that are only for show */
+.or { display: flex; align-items: center; gap: 14px; margin: 26px 56px 16px; color: #8b9098; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: #b4b9c0; }
+.other-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.other-ways button { display: grid; place-items: center; padding: 13px; border-color: #b4b9c0; border-radius: 10px; background: rgb(255 255 255 / 0.3); box-shadow: none; }
+.other-ways button:hover { border-color: #9a9fa7; background: rgb(255 255 255 / 0.6); }
+.brand-mark { width: 22px; height: 22px; fill: var(--ink); }
+/* The eye button sits inside the password box, on the right. */
+.password { position: relative; }
+.sign-in form .password input { padding-right: 52px; }
+#show-password { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+                 border: 0; background: none; box-shadow: none; color: var(--grey); }
+#show-password[aria-pressed="true"] { color: var(--ink); }
+#show-password[aria-pressed="true"] .slash { display: none; }
+
+/* The dark card, with an aircraft window in the middle of it. --tall is how tall the window is. */
+.picture { --tall: min(74vh, 54vw, 800px); display: grid; place-items: center; overflow: hidden; border-radius: 26px;
+           background: radial-gradient(ellipse at 50% 42%, #1e2024, #0b0c0e 60%, #040405); }
+/* The wall around the glass: a tall rounded shape that catches a little light on its top edge. */
+.window { height: var(--tall); aspect-ratio: 0.76; padding: calc(var(--tall) * 0.1); border-radius: 34% / 26%;
+          background: linear-gradient(150deg, #1d1f23, #08090a 70%); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.16), 0 40px 80px black; }
+/* The glass: the flight photo in black and white, darker towards its edge. */
+.pane { position: relative; height: 100%; overflow: hidden; border-radius: 32% / 22.4%;
+        background: url(flight.jpg) 62% 46% / cover; filter: grayscale(1) contrast(1.2) brightness(0.82);
+        box-shadow: 0 0 0 2px #4d5056, -3px 1px 6px 1px rgb(255 255 255 / 0.2), inset 0 0 36px 10px rgb(0 0 0 / 0.75); }
+/* The blind, pulled a little way down. */
+.pane::before { content: ""; position: absolute; inset: 0 0 auto; height: 12%; border-radius: 0 0 50% 50% / 0 0 30% 30%;
+                background: linear-gradient(180deg, #050506, #141518); box-shadow: 0 8px 18px rgb(0 0 0 / 0.7); }
+
+/* ---------- Zone buttons: All zones, North, South, East, West ---------- */
+.sides { display: flex; flex-wrap: wrap; gap: 8px; }
+.sides button { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 999px; }
+.sides button span { min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--floor); color: var(--grey); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sides button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: white; box-shadow: 0 6px 14px rgb(27 100 190 / 0.3); }
+.sides button[aria-pressed="true"] span { background: rgb(255 255 255 / 0.22); color: white; }
+/* On the Dashboard banner: frosted glass over the photo, under the greeting */
+.hero .sides { justify-content: center; margin-top: 18px; text-shadow: none; }
+.hero .sides button:not([aria-pressed="true"]) { border-color: rgb(255 255 255 / 0.5); background: rgb(255 255 255 / 0.82); color: var(--ink); backdrop-filter: blur(14px); }
+/* The Cameras page: the buttons above the list, and a zone box on every camera */
+.videos-page .sides { margin-bottom: 10px; }
+.side-pick { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.side-pick select { padding: 4px 10px; border: 1px solid #c3d0de; border-radius: 10px; background: white; font-weight: 400; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-height: 800px) and (min-width: 1051px) {
+  :root { --around-video: 172px; }
+  .topbar { margin-top: 10px; padding-top: 5px; padding-bottom: 5px; }
+  main { padding: 12px 20px; }
+  .feature form, aside { padding: 16px 20px; }
+  h1 { margin-bottom: 12px; font-size: 21px; }
+  dl { margin: 8px 0 0; }
+  .use { padding-top: 10px; }
+  .open-settings { margin-top: 8px; }
+  footer { padding-bottom: 10px; }
+}
+@media (max-width: 1050px) {
+  body { display: block; }
+  header { position: static; height: auto; margin: 8px; }
+  nav { flex-direction: row; flex-wrap: wrap; }
+  .nav-title { display: none; }
+  .topbar { margin: 8px; }
+  .feature, .videos-page, .reports-page, .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  #chart-trend { grid-column: auto; }
+  .feature > aside, .feature > form, .attention { contain: none; }
+}
+@media (max-width: 700px) {
+  main, footer { padding-left: 12px; padding-right: 12px; }
+  .subject, #today, .person { display: none; }
+  #sign-out { margin-left: auto; }   /* keeps the two buttons in the right corner */
+  #videos li { grid-template-columns: minmax(0, 1fr); }
+  footer { flex-direction: column; }
+  .hero { padding: 20px 16px 16px; }
+  .hero h1 { font-size: 34px; }
+  .hero h1 span { font-size: 20px; }
+  /* A doughnut's legend goes under it */
+  .chart:is([data-shape="ring"], [data-shape="pie"]) { grid-template-columns: minmax(0, 1fr); }
+  .chart:is([data-shape="ring"], [data-shape="pie"]) > .legend { grid-column: 1; grid-row: 4; }
+}
+@media (max-height: 760px) and (min-width: 861px) {
+  /* A short window: the sign-in form closes up so it still fits without scrolling. */
+  .sign-in { padding: 0; }
+  .sign-in .logo { height: 50px; margin-bottom: 12px; }
+  .sign-in h1 { font-size: 30px; }
+  .sign-in form { gap: 10px; margin-top: 18px; }
+  .sign-in form label input { margin-top: 5px; padding-top: 10px; padding-bottom: 10px; }
+  #show-password { bottom: 3px; }
+  .sign-in > .note { margin-top: 22px; }
+}
+@media (max-width: 860px) {
+  /* A narrow window: the dark card becomes a short strip above the form. */
+  .login { grid-template-columns: 1fr; align-content: start; gap: 8px; padding: 14px; }
+  .picture { --tall: 200px; order: -1; height: 240px; }
+  .sign-in { padding: 16px 8px 24px; }
+  .sign-in h1 { font-size: 30px; }
+}

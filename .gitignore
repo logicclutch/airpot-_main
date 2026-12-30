@@ -1,0 +1,18 @@
+# Secrets: camera addresses can hold passwords, users.json holds the sign-in account
+demo/config.json
+demo/config.partial
+demo/users.json
+
+# Rebuilt on each Mac
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+
+# Pictures saved from live cameras
+demo/output/history/
+
+# Local only
+.DS_Store
+.claude/
+*.mov

@@ -1,0 +1,645 @@
+{
+  "airport_concourse": {
+    "title": "Airport 1 Cameras",
+    "note": "Stock footage, shown as a demonstration",
+    "features": [
+      "footfall",
+      "heatmap",
+      "dwell",
+      "queue"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "footfall": {
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Walkway",
+          "line": [
+            [
+              540,
+              740
+            ],
+            [
+              1440,
+              740
+            ]
+          ],
+          "in_name": "Walking closer",
+          "out_name": "Walking away"
+        },
+        {
+          "name": "Zone 2 airpot",
+          "line": [
+            [
+              425,
+              527
+            ],
+            [
+              1580,
+              545
+            ]
+          ],
+          "in_name": "In",
+          "out_name": "Out"
+        }
+      ]
+    },
+    "heatmap": {
+      "spread": 30,
+      "strength": 65,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Whole view",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              1920,
+              0
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              0,
+              1080
+            ]
+          ],
+          "leave_out": false
+        },
+        {
+          "name": "Left out",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              200,
+              0
+            ],
+            [
+              200,
+              330
+            ],
+            [
+              0,
+              330
+            ]
+          ],
+          "leave_out": true
+        }
+      ]
+    },
+    "dwell": {
+      "minimum_seconds": 1.0,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Zone 4",
+          "area": [
+            [
+              320,
+              494
+            ],
+            [
+              320,
+              685
+            ],
+            [
+              572,
+              694
+            ],
+            [
+              565,
+              468
+            ]
+          ]
+        },
+        {
+          "name": "Zone 2",
+          "area": [
+            [
+              1208,
+              496
+            ],
+            [
+              1462,
+              471
+            ],
+            [
+              1465,
+              639
+            ],
+            [
+              1238,
+              642
+            ]
+          ]
+        },
+        {
+          "name": "Zone 3",
+          "area": [
+            [
+              707,
+              877
+            ],
+            [
+              935,
+              846
+            ],
+            [
+              935,
+              943
+            ],
+            [
+              733,
+              946
+            ]
+          ]
+        },
+        {
+          "name": "Zone 5",
+          "area": [
+            [
+              930,
+              498
+            ],
+            [
+              939,
+              576
+            ],
+            [
+              1062,
+              557
+            ],
+            [
+              1060,
+              493
+            ]
+          ]
+        },
+        {
+          "name": "Zone 6",
+          "area": [
+            [
+              1318,
+              742
+            ],
+            [
+              1631,
+              771
+            ],
+            [
+              1637,
+              966
+            ],
+            [
+              1329,
+              914
+            ]
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Queue",
+          "area": [
+            [
+              646,
+              510
+            ],
+            [
+              966,
+              510
+            ],
+            [
+              959,
+              697
+            ],
+            [
+              659,
+              696
+            ]
+          ],
+          "people": 6,
+          "seconds": 5.0
+        },
+        {
+          "name": "Zone 2",
+          "area": [
+            [
+              1176,
+              477
+            ],
+            [
+              1179,
+              764
+            ],
+            [
+              1316,
+              764
+            ],
+            [
+              1311,
+              458
+            ]
+          ],
+          "people": 1,
+          "seconds": 1.0
+        }
+      ]
+    },
+    "side": "East"
+  },
+  "airport_security_queue": {
+    "title": "Airport 2 Camera",
+    "note": "Stock footage, shown as a demonstration",
+    "features": [
+      "footfall",
+      "heatmap",
+      "dwell",
+      "queue"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "footfall": {
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Walkway",
+          "line": [
+            [
+              200,
+              600
+            ],
+            [
+              1700,
+              600
+            ]
+          ],
+          "in_name": "In",
+          "out_name": "Out"
+        }
+      ]
+    },
+    "heatmap": {
+      "spread": 30,
+      "strength": 65,
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Whole view",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              1920,
+              0
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              0,
+              1080
+            ]
+          ],
+          "leave_out": false
+        }
+      ]
+    },
+    "dwell": {
+      "minimum_seconds": 1,
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Queue area",
+          "area": [
+            [
+              100,
+              180
+            ],
+            [
+              1090,
+              180
+            ],
+            [
+              1090,
+              680
+            ],
+            [
+              100,
+              680
+            ]
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Queue",
+          "area": [
+            [
+              100,
+              180
+            ],
+            [
+              1090,
+              180
+            ],
+            [
+              1090,
+              680
+            ],
+            [
+              100,
+              680
+            ]
+          ],
+          "people": 8,
+          "seconds": 3
+        }
+      ]
+    }
+  },
+  "3": {
+    "title": "Airport Shop Camera",
+    "note": "",
+    "features": [
+      "footfall",
+      "heatmap",
+      "dwell",
+      "queue"
+    ],
+    "seconds": 30,
+    "detail": "best",
+    "live": false,
+    "added": 1797572631.9023979,
+    "width": 1920,
+    "height": 926,
+    "footfall": {
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Walkway",
+          "line": [
+            [
+              192,
+              556
+            ],
+            [
+              1728,
+              556
+            ]
+          ],
+          "in_name": "In",
+          "out_name": "Out"
+        }
+      ]
+    },
+    "heatmap": {
+      "spread": 30,
+      "strength": 65,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Whole view",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              1920,
+              0
+            ],
+            [
+              1920,
+              926
+            ],
+            [
+              0,
+              926
+            ]
+          ],
+          "leave_out": false
+        }
+      ]
+    },
+    "dwell": {
+      "minimum_seconds": 1.0,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Shop front",
+          "area": [
+            [
+              73,
+              56
+            ],
+            [
+              1804,
+              84
+            ],
+            [
+              1877,
+              873
+            ],
+            [
+              66,
+              861
+            ]
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Queue",
+          "area": [
+            [
+              384,
+              278
+            ],
+            [
+              1536,
+              278
+            ],
+            [
+              1536,
+              833
+            ],
+            [
+              384,
+              833
+            ]
+          ],
+          "people": 6,
+          "seconds": 5
+        }
+      ]
+    }
+  },
+  "bengaluru_road_anpr_2": {
+    "title": "Airport Parking Camera",
+    "note": "Stock footage, shown as a demonstration.",
+    "features": [
+      "footfall",
+      "anpr"
+    ],
+    "seconds": 0,
+    "detail": "best",
+    "live": false,
+    "added": 1797578672.1542,
+    "width": 1920,
+    "height": 1080,
+    "footfall": {
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Walkway",
+          "line": [
+            [
+              192,
+              648
+            ],
+            [
+              1728,
+              648
+            ]
+          ],
+          "in_name": "In",
+          "out_name": "Out"
+        }
+      ]
+    },
+    "heatmap": {
+      "spread": 30,
+      "strength": 65,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Whole view",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              1920,
+              0
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              0,
+              1080
+            ]
+          ],
+          "leave_out": false
+        }
+      ]
+    },
+    "dwell": {
+      "minimum_seconds": 1,
+      "person_point": "feet",
+      "zones": [
+        {
+          "name": "Shop front",
+          "area": [
+            [
+              576,
+              432
+            ],
+            [
+              1344,
+              432
+            ],
+            [
+              1344,
+              972
+            ],
+            [
+              576,
+              972
+            ]
+          ]
+        }
+      ]
+    },
+    "queue": {
+      "person_point": "middle",
+      "zones": [
+        {
+          "name": "Queue",
+          "area": [
+            [
+              384,
+              324
+            ],
+            [
+              1536,
+              324
+            ],
+            [
+              1536,
+              972
+            ],
+            [
+              384,
+              972
+            ]
+          ],
+          "people": 6,
+          "seconds": 5
+        }
+      ]
+    },
+    "anpr": {
+      "watchlist": "TN55C2544",
+      "longest_minutes": 30.0,
+      "zones": [
+        {
+          "name": "Road",
+          "area": [
+            [
+              0,
+              0
+            ],
+            [
+              1920,
+              0
+            ],
+            [
+              1920,
+              1080
+            ],
+            [
+              0,
+              1080
+            ]
+          ]
+        }
+      ]
+    },
+    "side": "South"
+  }
+}

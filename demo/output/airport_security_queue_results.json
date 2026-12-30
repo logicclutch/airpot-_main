@@ -1,0 +1,11 @@
+{
+  "clip": "airport_security_queue",
+  "video_seconds": 27.9,
+  "zone": "Security queue",
+  "longest_queue": 13,
+  "alert_rule": {
+    "people": 8,
+    "seconds": 3
+  },
+  "alert_seconds": 14.1
+}

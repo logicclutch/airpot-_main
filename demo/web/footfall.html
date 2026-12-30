@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footfall | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="footfall">
+  <header></header>
+  <main>
+    <section class="feature">
+      <figure>
+        <div class="stage">
+          <video id="video" muted loop playsinline autoplay preload="auto"></video>
+          <canvas id="overlay"></canvas>
+        </div>
+        <figcaption>
+          <label>Camera <select id="picker"></select></label>
+          <span id="note"></span>
+          <button type="button" id="quick-draw"></button>
+          <button id="pause">Pause</button>
+        </figcaption>
+      </figure>
+
+      <aside id="results">
+        <h1>How many people walk past</h1>
+        <ul class="zone-list" id="zones"></ul>
+        <svg id="chart" viewBox="0 0 360 64" role="img" aria-label="When each person crossed a line"></svg>
+        <p class="note">Each mark is one crossing of a line.<span class="jump-help"> Click to jump to that moment.</span></p>
+        <p class="use">Supports advertising rates and concession planning.</p>
+        <button class="open-settings">Settings</button>
+      </aside>
+
+      <form id="settings" hidden>
+        <h1>Settings</h1>
+        <div class="zone-bar">
+          <label>Zone <select id="zone-picker"></select></label>
+          <button type="button" id="add-zone">Add zone</button>
+          <button type="button" id="remove-zone">Remove</button>
+        </div>
+        <label>Zone name <input name="name" data-zone required maxlength="60"></label>
+        <div id="shape-tools">
+          <p id="shape-help" class="note"></p>
+          <div class="buttons">
+            <button type="button" id="draw-new"></button>
+            <button type="button" id="remove-point">Remove point</button>
+          </div>
+        </div>
+        <p class="note">The arrow shows which way counts as the first direction below.</p>
+        <label>Name of the arrow direction <input name="in_name" data-zone required maxlength="60"></label>
+        <label>Name of the other direction <input name="out_name" data-zone required maxlength="60"></label>
+        <button type="button" id="swap">Turn the arrow around</button>
+        <h2>For every line</h2>
+        <label>Measure each person from
+          <select name="person_point">
+            <option value="feet">Feet (best when you can see the floor)</option>
+            <option value="middle">Middle of the body (when feet are hidden)</option>
+          </select>
+        </label>
+        <p id="settings-error" class="error" role="alert"></p>
+        <div class="buttons">
+          <button class="main-button">Save</button>
+          <button type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="feature.js"></script>
+  <script src="footfall.js"></script>
+</body>
+</html>

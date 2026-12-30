@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cameras | Vision AI by Logic Clutch</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="videos">
+  <header></header>
+  <main class="videos-page">
+    <section>
+      <h1>Cameras</h1>
+      <div class="sides" id="sides" role="group" aria-label="Show the cameras of one zone"></div>
+      <ul id="videos"></ul>
+      <p class="note" id="side-empty" hidden></p>
+      <p id="message" role="alert"></p>
+    </section>
+
+    <form id="add">
+      <h1>Add a camera</h1>
+      <label>Name <input name="title" required maxlength="60" placeholder="Food court"></label>
+      <div class="pair">
+        <label>Type
+          <select name="type">
+            <option value="file">Local video file</option>
+            <option value="live">RTSP camera, live</option>
+            <option value="rtsp">RTSP camera, record a clip</option>
+          </select>
+        </label>
+        <!-- videos.js adds North, South, East and West -->
+        <label>Zone <select name="side"></select></label>
+      </div>
+      <label><span id="path-label"></span>
+        <input name="path" required spellcheck="false" autocomplete="off">
+      </label>
+      <p class="note" id="path-help"></p>
+
+      <fieldset>
+        <legend>Use it for</legend>
+        <div id="feature-choices"></div>
+      </fieldset>
+
+      <div class="pair">
+        <label id="seconds-field">Seconds to use <input name="seconds" type="number" min="0" value="30"></label>
+        <label>Detail
+          <select name="detail">
+            <option value="best">Best, slower</option>
+            <option value="fast">Fast, may miss people</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" id="seconds-help"></p>
+
+      <label>Note shown under the picture (optional) <input name="note" maxlength="100" placeholder="Stock footage"></label>
+      <p id="add-error" class="error" role="alert"></p>
+      <button class="main-button">Add camera</button>
+    </form>
+  </main>
+  <footer></footer>
+  <script src="common.js"></script>
+  <script src="videos.js"></script>
+</body>
+</html>
